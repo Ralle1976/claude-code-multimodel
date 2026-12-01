@@ -16,7 +16,7 @@ if [ ! -f ~/.claude/settings.json ]; then
 fi
 
 # 2. Prüfe Plugin-Pfad
-PLUGIN_PATH="/home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat"
+PLUGIN_PATH="$HOME/claude-code-multimodel/plugins/multi-provider-cli-chat"
 if [ ! -d "$PLUGIN_PATH" ]; then
     echo "❌ FEHLER: Plugin-Verzeichnis nicht gefunden: $PLUGIN_PATH"
     exit 1
@@ -60,7 +60,7 @@ else
     echo '  "plugins": {'
     echo '    "local": ['
     echo '      {'
-    echo '        "path": "/home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat",'
+    echo "        \"path\": \"$HOME/claude-code-multimodel/plugins/multi-provider-cli-chat\","
     echo '        "enabled": true'
     echo '      }'
     echo '    ]'

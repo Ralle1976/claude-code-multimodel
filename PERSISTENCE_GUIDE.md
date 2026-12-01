@@ -12,8 +12,8 @@
 Wir verwenden **symbolische Links**, nicht kopierte Dateien:
 
 ```bash
-~/.claude/commands/openai-cli -> /home/ralle/.../openai-cli.cjs
-~/.claude/commands/gemini-cli -> /home/ralle/.../gemini-cli.cjs
+~/.claude/commands/openai-cli -> ~/.../openai-cli.cjs
+~/.claude/commands/gemini-cli -> ~/.../gemini-cli.cjs
 ```
 
 **Vorteile**:
@@ -85,7 +85,7 @@ fi
 ```bash
 claude-commands-install
 # Oder direkt:
-/home/ralle/claude-code-multimodel/install-commands.sh
+~/claude-code-multimodel/install-commands.sh
 ```
 
 ### Szenario 3: Plugin-Verzeichnis wurde verschoben
@@ -140,8 +140,8 @@ ls -la ~/.claude/commands/ | grep -E "openai-cli|gemini-cli"
 
 **Erwartet**:
 ```
-lrwxrwxrwx ... openai-cli -> /home/ralle/.../openai-cli.cjs
-lrwxrwxrwx ... gemini-cli -> /home/ralle/.../gemini-cli.cjs
+lrwxrwxrwx ... openai-cli -> ~/.../openai-cli.cjs
+lrwxrwxrwx ... gemini-cli -> ~/.../gemini-cli.cjs
 -rw------- ... openai-cli.md
 -rw------- ... gemini-cli.md
 ```
@@ -186,10 +186,10 @@ mkdir -p ~/.claude/commands
 
 ### Schritt 2: Symlinks erstellen
 ```bash
-ln -sf /home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/openai-cli.cjs \
+ln -sf ~/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/openai-cli.cjs \
        ~/.claude/commands/openai-cli
 
-ln -sf /home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/gemini-cli.cjs \
+ln -sf ~/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/gemini-cli.cjs \
        ~/.claude/commands/gemini-cli
 ```
 
@@ -255,7 +255,7 @@ file ~/.claude/commands/openai-cli
 
 **Lösung**:
 ```bash
-chmod +x /home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/*.cjs
+chmod +x ~/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/*.cjs
 ```
 
 ### Problem: Commands zeigen kein Output
@@ -281,7 +281,7 @@ grep "Claude Multi-Provider" ~/.bashrc
 **Lösung**:
 ```bash
 # Erneut ausführen
-/home/ralle/claude-code-multimodel/setup-shell-integration.sh
+~/claude-code-multimodel/setup-shell-integration.sh
 source ~/.bashrc
 ```
 
@@ -297,7 +297,7 @@ Füge diese Dateien/Verzeichnisse zu deinem Backup hinzu:
 ~/.claude/commands/          # Die Command-Links
 ~/.claude/settings.json      # Claude-Konfiguration
 ~/.bashrc                    # Shell-Integration
-/home/ralle/claude-code-multimodel/plugins/  # Plugin-Verzeichnis
+~/claude-code-multimodel/plugins/  # Plugin-Verzeichnis
 ```
 
 ### 2. Systemd-Service für Auto-Verification (Optional)
@@ -312,8 +312,8 @@ After=multi-user.target
 
 [Service]
 Type=oneshot
-User=ralle
-ExecStart=/home/ralle/claude-code-multimodel/verify-commands.sh
+User=<your-user>
+ExecStart=<home>/claude-code-multimodel/verify-commands.sh
 
 [Install]
 WantedBy=multi-user.target
@@ -323,7 +323,7 @@ WantedBy=multi-user.target
 
 ```bash
 # Täglich um 08:00 Uhr prüfen
-0 8 * * * /home/ralle/claude-code-multimodel/verify-commands.sh
+0 8 * * * $HOME/claude-code-multimodel/verify-commands.sh
 ```
 
 ---

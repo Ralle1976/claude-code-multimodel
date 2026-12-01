@@ -2,7 +2,7 @@
   "name": "context-compressor",
   "version": "1.0.0",
   "description": "LLMLingua-basierte Kontext-Komprimierung und Session-Memory fuer Claude Code",
-  "author": "ralle",
+  "author": "Ralle1976",
   "license": "MIT",
   "main": "context_compressor.py",
   "engines": {

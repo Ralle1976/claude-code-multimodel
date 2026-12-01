@@ -14,10 +14,10 @@ mkdir -p ~/.claude/commands
 
 # 2. Erstelle Symlinks zu Command-Scripts
 echo "✓ Erstelle Symlinks zu Command-Scripts..."
-ln -sf /home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/openai-cli.cjs \
+ln -sf "$HOME/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/openai-cli.cjs" \
        ~/.claude/commands/openai-cli
 
-ln -sf /home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/gemini-cli.cjs \
+ln -sf "$HOME/claude-code-multimodel/plugins/multi-provider-cli-chat/commands/gemini-cli.cjs" \
        ~/.claude/commands/gemini-cli
 
 # 3. Erstelle Command-Dokumentationen

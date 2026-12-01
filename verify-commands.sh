@@ -5,7 +5,7 @@
 set -e
 
 COMMANDS_DIR="$HOME/.claude/commands"
-PLUGIN_DIR="/home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat"
+PLUGIN_DIR="$HOME/claude-code-multimodel/plugins/multi-provider-cli-chat"
 
 echo "🔍 Multi-Provider CLI Chat - Command Verification"
 echo "=================================================="
@@ -57,11 +57,11 @@ if [ $total_issues -gt 0 ]; then
     if [ "$answer" = "j" ] || [ "$answer" = "J" ]; then
         echo ""
         echo "🔧 Repariere Commands..."
-        /home/ralle/claude-code-multimodel/install-commands.sh
+        "$HOME/claude-code-multimodel/install-commands.sh"
     else
         echo ""
         echo "ℹ️  Zum manuellen Reparieren führe aus:"
-        echo "   /home/ralle/claude-code-multimodel/install-commands.sh"
+        echo "   $HOME/claude-code-multimodel/install-commands.sh"
     fi
 else
     echo "✅ Alle Commands sind korrekt installiert!"

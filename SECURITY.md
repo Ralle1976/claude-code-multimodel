@@ -1,12 +1,19 @@
 # Security Policy
-Thank you for helping us keep Claude Code secure!
 
-## Reporting Security Issues
+## Reporting a Vulnerability
 
-The security of our systems and user data is Anthropic's top priority. We appreciate the work of security researchers acting in good faith in identifying and reporting potential vulnerabilities.
+Please **do not** report security vulnerabilities through public GitHub issues.
 
-Our security program is managed on HackerOne and we ask that any validated vulnerability in this functionality be reported through their [submission form](https://hackerone.com/anthropic-vdp/reports/new?type=team&report_type=vulnerability).
+Instead, report suspected vulnerabilities privately via GitHub Security Advisories:
 
-## Vulnerability Disclosure Program
+- https://github.com/Ralle1976/claude-code-multimodel/security/advisories/new
 
-Our Vulnerability Program Guidelines are defined on our [HackerOne program page](https://hackerone.com/anthropic-vdp).
+Note: This policy covers the plugins, helper scripts, and configuration files maintained in this repository. For vulnerabilities in upstream Claude Code itself, please report directly to Anthropic.
+
+## What to Include
+
+- Affected file(s), script(s), or component(s)
+- Minimal reproduction steps or proof of concept
+- Expected impact and any suggested remediation
+
+You will receive an acknowledgement as soon as the report has been reviewed.

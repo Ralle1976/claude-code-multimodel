@@ -11,7 +11,7 @@ if ! grep -q "$MARKER" "$BASHRC"; then
 
 # Claude Multi-Provider Plugin Integration
 # Zeigt Plugin-Status bei Shell-Start an
-if [ -d "/home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat" ]; then
+if [ -d "$HOME/claude-code-multimodel/plugins/multi-provider-cli-chat" ]; then
     echo "✓ Claude Multi-Provider CLI Plugin verfügbar"
     echo "  Commands: /openai-cli, /gemini-cli"
 
@@ -25,9 +25,9 @@ if [ -d "/home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat" ]; 
 fi
 
 # Alias für Plugin-Management
-alias claude-plugins-check='/home/ralle/claude-code-multimodel/reload-plugins.sh'
-alias claude-commands-verify='/home/ralle/claude-code-multimodel/verify-commands.sh'
-alias claude-commands-install='/home/ralle/claude-code-multimodel/install-commands.sh'
+alias claude-plugins-check="$HOME/claude-code-multimodel/reload-plugins.sh"
+alias claude-commands-verify="$HOME/claude-code-multimodel/verify-commands.sh"
+alias claude-commands-install="$HOME/claude-code-multimodel/install-commands.sh"
 
 # Auto-Verification bei Shell-Start (silent)
 if [ ! -L "$HOME/.claude/commands/openai-cli" ] || [ ! -L "$HOME/.claude/commands/gemini-cli" ]; then

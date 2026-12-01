@@ -9,7 +9,7 @@
 
 set -e
 
-PLUGIN_DIR="/home/ralle/claude-code-multimodel/plugins/multi-provider-cli-chat"
+PLUGIN_DIR="$HOME/claude-code-multimodel/plugins/multi-provider-cli-chat"
 COMMANDS_DIR="$HOME/.claude/commands"
 
 echo "=== Multi-Provider CLI Chat - Circuit Breaker Upgrade ==="
