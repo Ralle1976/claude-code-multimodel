@@ -1,0 +1,6 @@
+# plugins/multi-provider-cli-chat is committed as a gitlink whose upstream URL is
+# not recorded anywhere in this repository, so it has no mapping here yet and
+# git submodule commands stop at that path.
+[submodule "plugins/realtimestt-bridge"]
+	path = plugins/realtimestt-bridge
+	url = https://github.com/Ralle1976/realtimestt-bridge.git
