@@ -34,12 +34,37 @@ FAKE_TOOLS = {
 BROKEN = "exit 9009\n"
 
 
+CORE_TOOLS = (
+    "awk", "bash", "basename", "cat", "chmod", "cp", "cut", "date", "dirname",
+    "env", "find", "grep", "head", "id", "ln", "ls", "mkdir", "mv", "readlink",
+    "realpath", "rm", "sed", "sleep", "sort", "tail", "tee", "touch", "tr",
+    "uname", "wc", "xargs",
+)
+
+
+def coreutils_sandbox(root: pathlib.Path) -> pathlib.Path:
+    """Directory with symlinks to the system tools the scripts under test need.
+
+    The real PATH is deliberately not inherited: it contains the codex and
+    gemini CLIs of the host, so the 'CLI fehlt' branches would never trigger
+    and the tests would depend on what happens to be installed.
+    """
+    sandbox = root / "coreutils"
+    sandbox.mkdir(parents=True, exist_ok=True)
+    for tool in CORE_TOOLS:
+        real = shutil.which(tool)
+        link = sandbox / tool
+        if real and not link.exists():
+            link.symlink_to(real)
+    return sandbox
+
+
 def bash_env(home: pathlib.Path, tools: pathlib.Path) -> dict[str, str]:
     env = dict(os.environ)
     env.pop("BASH_ENV", None)
     env["HOME"] = posix(home)
-    system_dirs = [] if os.name == "nt" else ["/usr/local/bin", "/usr/bin", "/bin"]
-    env["PATH"] = os.pathsep.join([str(tools), os.path.dirname(BASH), *system_dirs])
+    sandbox = coreutils_sandbox(home)
+    env["PATH"] = os.pathsep.join([str(tools), str(sandbox)])
     return env
 
 
@@ -50,6 +75,20 @@ class ShellScriptCase(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.home, ignore_errors=True)
         self.tools = self.home / "bin"
         self.tools.mkdir()
+        # The scripts resolve the plugin relative to their own location, so
+        # they run from a fake repo root inside the fake HOME.
+        self.repo = self.home / "claude-code-multimodel"
+        self.repo.mkdir()
+
+    def script(self, name: str) -> pathlib.Path:
+        """Copy a script under test into the fake repo root."""
+        target = self.repo / name
+        target.write_text(
+            (helpers.REPO_ROOT / name).read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
+        target.chmod(0o755)
+        return target
 
     def bash(self, *args: str, tools=None, **env_overrides) -> subprocess.CompletedProcess:
         for path in self.tools.iterdir():
@@ -69,10 +108,11 @@ class ShellScriptCase(unittest.TestCase):
 class ReloadPlugins(ShellScriptCase):
     def setUp(self):
         super().setUp()
-        commands = self.home / "claude-code-multimodel" / "plugins" / "multi-provider-cli-chat" / "commands"
+        commands = self.repo / "plugins" / "multi-provider-cli-chat" / "commands"
         commands.mkdir(parents=True)
         for name in ("openai-cli.cjs", "gemini-cli.cjs"):
             (commands / name).write_text("", encoding="utf-8")
+        self.script("reload-plugins.sh")
         self.registered = {
             "plugins": {
                 "local": [
@@ -91,7 +131,7 @@ class ReloadPlugins(ShellScriptCase):
         path.write_text(text, encoding="utf-8")
 
     def reload(self, **options) -> subprocess.CompletedProcess:
-        return self.bash(posix(helpers.REPO_ROOT / "reload-plugins.sh"), **options)
+        return self.bash(posix(self.repo / "reload-plugins.sh"), **options)
 
     def test_falls_back_to_second_python(self):
         self.write_settings(self.registered)
@@ -130,11 +170,12 @@ class ReloadPlugins(ShellScriptCase):
 class ShellIntegration(ShellScriptCase):
     def setUp(self):
         super().setUp()
-        plugin = self.home / "claude-code-multimodel" / "plugins" / "multi-provider-cli-chat"
+        plugin = self.repo / "plugins" / "multi-provider-cli-chat"
         plugin.mkdir(parents=True)
+        self.script("setup-shell-integration.sh")
 
     def setup(self) -> subprocess.CompletedProcess:
-        return self.bash(posix(helpers.REPO_ROOT / "setup-shell-integration.sh"), tools={})
+        return self.bash(posix(self.repo / "setup-shell-integration.sh"), tools={})
 
     def source_bashrc(self, **options) -> subprocess.CompletedProcess:
         result = self.bash("-c", 'source "$HOME/.bashrc"', **options)

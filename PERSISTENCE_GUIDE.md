@@ -312,8 +312,8 @@ After=multi-user.target
 
 [Service]
 Type=oneshot
-User=<your-user>
-ExecStart=<home>/claude-code-multimodel/verify-commands.sh
+User=<dein-benutzer>
+ExecStart=/absoluter/pfad/zu/claude-code-multimodel/verify-commands.sh
 
 [Install]
 WantedBy=multi-user.target

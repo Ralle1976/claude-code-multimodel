@@ -317,7 +317,7 @@ Höchste Geschwindigkeit:
 
 ### Plugin-Dokumentation
 - **README**: `~/claude-code-multimodel/plugins/multi-provider-cli-chat/README.md`
-- **CLAUDE.md Integration**: `~/CLAUDE.md` (Zeile 151-185)
+- **CLAUDE.md Integration**: `~/.claude/CLAUDE.md` (Zeile 151-185)
 - **Troubleshooting**: `~/claude-code-multimodel/PLUGIN_TROUBLESHOOTING.md`
 
 ---
