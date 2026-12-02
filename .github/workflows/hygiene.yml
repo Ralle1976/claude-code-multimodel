@@ -1,9 +1,10 @@
-name: Public Hygiene Gate
+name: Public Hygiene & QA Gates
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,6 +16,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # The history gate needs every reachable blob, not just the tip.
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -23,3 +27,35 @@ jobs:
 
       - name: Run public hygiene check
         run: python scripts/check_public_hygiene.py
+
+      - name: Run history hygiene check
+        run: python scripts/check_history_hygiene.py --baseline scripts/hygiene_history_baseline.txt
+
+  qa:
+    name: Offline QA Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run syntax check
+        run: python scripts/check_syntax.py
+
+      - name: Run Markdown link check
+        run: python scripts/check_markdown_links.py
+
+      - name: Run offline test suite
+        run: node tests/run-all.mjs
+        env:
+          # No model downloads during the tests.
+          CLAUDE_DISABLE_LLMLINGUA: "1"

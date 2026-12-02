@@ -102,6 +102,17 @@ PowerShell-Syntax, JSON- und Plugin-Manifeste, Secret-/PII-/Pfad-Guards,
 Command-Injection-Regressionen sowie der Security-Hook (inkl. Path-Traversal).
 `CLAUDE_DISABLE_LLMLINGUA=1` verhindert Modell-Downloads in den Tests.
 
+### Zero-Leak-Gates
+```bash
+python scripts/check_public_hygiene.py                                     # Arbeitsbaum
+python scripts/check_history_hygiene.py --baseline scripts/hygiene_history_baseline.txt
+python scripts/check_syntax.py                                             # Skript-Syntax
+python scripts/check_markdown_links.py                                     # interne Links
+```
+
+Dieselben Gates laufen in CI (`Public Hygiene & QA Gates`) bei jedem Push auf
+`main` und für jeden Pull Request.
+
 ---
 
 ## ⚠️ Falls Commands fehlen
