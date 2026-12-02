@@ -19,8 +19,8 @@ if [ -d "$HOME/claude-code-multimodel/plugins/multi-provider-cli-chat" ]; then
     if command -v codex &> /dev/null && command -v gemini &> /dev/null; then
         echo "  CLIs: codex ✓ | gemini ✓"
     else
-        [ ! command -v codex &> /dev/null ] && echo "  ⚠️  codex CLI fehlt: npm install -g @openai/codex"
-        [ ! command -v gemini &> /dev/null ] && echo "  ⚠️  gemini CLI fehlt"
+        command -v codex &> /dev/null || echo "  ⚠️  codex CLI fehlt: npm install -g @openai/codex"
+        command -v gemini &> /dev/null || echo "  ⚠️  gemini CLI fehlt"
     fi
 fi
 

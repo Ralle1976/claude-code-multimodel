@@ -35,7 +35,7 @@ fi
 
 if ! command -v gemini &> /dev/null; then
     echo "⚠️  WARNUNG: 'gemini' CLI nicht im PATH gefunden!"
-    echo "   Installation siehe: https://github.com/google/generative-ai-cli"
+    echo "   Installation siehe: https://github.com/google-gemini/gemini-cli"
 else
     echo "  ✓ gemini CLI: $(gemini --version)"
 fi
@@ -43,7 +43,20 @@ fi
 # 4. Validiere Settings JSON
 echo ""
 echo "✓ Validiere Claude Settings..."
-if ! python3 -m json.tool ~/.claude/settings.json > /dev/null 2>&1; then
+# "python3" may be missing or a non-working Store alias, so probe each name
+# instead of trusting that it resolves.
+PYTHON_BIN=""
+for candidate in python3 python; do
+    if command -v "$candidate" > /dev/null 2>&1 && "$candidate" -c '' > /dev/null 2>&1; then
+        PYTHON_BIN="$candidate"
+        break
+    fi
+done
+if [ -z "$PYTHON_BIN" ]; then
+    echo "❌ FEHLER: Python nicht gefunden (python3 oder python)!"
+    exit 1
+fi
+if ! "$PYTHON_BIN" -m json.tool ~/.claude/settings.json > /dev/null 2>&1; then
     echo "❌ FEHLER: settings.json ist nicht valide!"
     exit 1
 fi
@@ -71,15 +84,14 @@ fi
 # 6. Test Commands
 echo ""
 echo "✓ Teste Commands..."
-echo '{"prompt":"test"}' | node "$PLUGIN_PATH/commands/openai-cli.cjs" > /dev/null 2>&1
-if [ $? -eq 1 ]; then
+# Run as a condition: set -e would otherwise abort on the expected exit code 1
+if ! echo '{"prompt":"test"}' | node "$PLUGIN_PATH/commands/openai-cli.cjs" > /dev/null 2>&1; then
     echo "  ⚠️  openai-cli.cjs gibt Fehler zurück (erwartet, wenn nicht eingeloggt)"
 else
     echo "  ✓ openai-cli.cjs ist ausführbar"
 fi
 
-echo '{"prompt":"test"}' | node "$PLUGIN_PATH/commands/gemini-cli.cjs" > /dev/null 2>&1
-if [ $? -eq 1 ]; then
+if ! echo '{"prompt":"test"}' | node "$PLUGIN_PATH/commands/gemini-cli.cjs" > /dev/null 2>&1; then
     echo "  ⚠️  gemini-cli.cjs gibt Fehler zurück (erwartet, wenn nicht eingeloggt)"
 else
     echo "  ✓ gemini-cli.cjs ist ausführbar"
