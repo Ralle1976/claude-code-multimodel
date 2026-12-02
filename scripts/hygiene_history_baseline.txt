@@ -1,0 +1,22 @@
+# Blob ids whose hygiene findings in the git history are known and accepted.
+# Every blob listed here still contains an absolute Linux home path that was
+# removed from the working tree in commit 31afd1d; the old versions stay
+# recoverable until the history is rewritten (maintainer decision). Never add a
+# blob here to silence a new finding - remove the leak from the history instead.
+# Checked by: python scripts/check_history_hygiene.py --ref HEAD --baseline scripts/hygiene_history_baseline.txt
+0c36555b266298b5d2b504816be0c28562bf010b
+12f534b45fd1a94609b9f771123e60b735be5c40
+2c9169663aec2ceddd28abab44182b855c619d7e
+2d5e415de5f15a3616d11293095a6cfbaf03ff2a
+410ee6426d65afa2f80839fca90127f3a5d839c1
+432a43030fe6de90fc37eb90378d0cefd3ea762d
+545ab50bca6be2ba8ca254523a89395faba644cc
+54a5ef04c7a134269766f8bf675ac080739e6861
+63fb7a5c1a1f5ab28fe1f339fa13d87ff3b7d4cf
+74bd2056fed2646489cbb9c0b76cbacebf4b8c74
+80a652048be4630c61fbcd4d3ee24987b33cb8cd
+8296880871e7c9e05bf5ad86abd1a7c98dc8aeb4
+8d40ed38f9b7525369386a0864fa758f200cb4a8
+92592b766b481db0662bf41d8285b9ca64213740
+beae9ae1cc2ae423569acdb30b0674ed4f4ba7be
+c03926d0dc7c04bd31134c1ae71155ba26848fa7
