@@ -1,3 +1,5 @@
+> **Archived — Historical Reference (2025):** This repository is preserved in read-only mode as an early multi-provider CLI workflow experiment (originally built around 2025 models). It is no longer actively maintained.
+
 # Claude Code
 
 ![](https://img.shields.io/badge/Node.js-18%2B-brightgreen?style=flat-square) [![npm]](https://www.npmjs.com/package/@anthropic-ai/claude-code)
